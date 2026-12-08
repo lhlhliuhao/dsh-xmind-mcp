@@ -12,7 +12,7 @@
 
 | 文件 | 职责 |
 |---|---|
-| `src/index.ts` | MCP 入口：工具声明（`TOOLS` bul 大 JSON Schema）、`tools/list`、`tools/call` 分发 |
+| `src/index.ts` | MCP 入口：工具声明（`TOOLS` 里的 JSON Schema）、`tools/list`、`tools/call` 分发 |
 | `src/tools/*.ts` | 8 个工具的实现，每个返回 JSON 字符串 |
 | `src/core/xmind-io.ts` | 读写 `.xmind`（`content.json` / `manifest.json` / `metadata.json`） |
 | `src/core/xmind-enhance.ts` | 主题构建器：结构、主题、边界、关系线、摘要、标注、浮动主题、折叠 |
