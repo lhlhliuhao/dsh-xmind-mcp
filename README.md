@@ -6,7 +6,7 @@
 8 个 `mcp__xmind__*` 工具，用一句话就能生成、读取、翻译、导出 `.xmind` 思维导图。
 
 ```
-git clone <本仓库> dsh-xmind-mcp && cd dsh-xmind-mcp && node setup.mjs --install
+git clone https://github.com/lhlhliuhao/dsh-xmind-mcp.git dsh-xmind-mcp && cd dsh-xmind-mcp && node setup.mjs --install
 ```
 
 <div align="center">
@@ -18,7 +18,7 @@ git clone <本仓库> dsh-xmind-mcp && cd dsh-xmind-mcp && node setup.mjs --inst
 前置：Node.js 20+、npm。要把插件注册进 DSH 还需要 `dsh` 在 PATH 上。
 
 ```bash
-git clone <本仓库> dsh-xmind-mcp
+git clone https://github.com/lhlhliuhao/dsh-xmind-mcp.git
 cd dsh-xmind-mcp
 node setup.mjs --install
 ```
