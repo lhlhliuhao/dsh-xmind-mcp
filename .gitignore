@@ -2,3 +2,8 @@ node_modules/
 dist/
 reference/
 *.xmind
+*.tsbuildinfo
+
+# 部署脚本生成的临时文件
+.tmp*
+*.log

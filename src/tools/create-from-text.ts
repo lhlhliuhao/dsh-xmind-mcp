@@ -1,7 +1,7 @@
 import { writeXMindFile } from '../core/xmind-io.js';
 import { generateId } from '../core/types.js';
 import type { SheetModel, TopicModel, StructureClass } from '../core/types.js';
-import { expandUser, getDefaultOutputPath } from '../core/utils.js';
+import { defaultFilename, expandUser, getDefaultOutputPath } from '../core/utils.js';
 import { join } from 'node:path';
 
 interface ParsedLine {
@@ -81,8 +81,7 @@ export async function createFromText(input: {
     const outputDir = expandUser(
       input.outputPath || getDefaultOutputPath()
     );
-    const filename =
-      input.filename || root.title.replace(/[^a-z0-9]/gi, '-').toLowerCase();
+    const filename = input.filename || defaultFilename(root.title);
     const filepath = join(outputDir, `${filename}.xmind`);
 
     await writeXMindFile([sheet], filepath);

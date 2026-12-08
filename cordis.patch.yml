@@ -1,0 +1,25 @@
+# dsh-xmind-mcp —— 把本仓库的 MCP 服务器挂进 DeepSeek Harness
+#
+# 本文件是 bundle 的补丁层：插入一行 dsh-mcp-client，用 stdio 拉起本仓库的 dist/index.js。
+# 服务器自带的 8 个工具会以 mcp__xmind__<tool> 出现在模型工具列表里。
+#
+# 这里不写死任何绝对路径：
+#   command  跑 DSH 的那个 node（process.execPath），可用 XMIND_MCP_NODE 覆盖
+#   args     相对 cwd 的入口，即 npm run build 的产物
+#   cwd      服务器运行目录，默认 <DSH_HOME>/data/xmind-ultimate-mcp，
+#            由 node setup.mjs 链接到本仓库（或整体拷过去）；可用 XMIND_MCP_HOME 覆盖
+#
+# !!js 是 Cordis Loader 的表达式标签，在插件 context 里求值，可使用 process 与 dshHomePath。
+- insert:
+    - id: xmind-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: xmind
+        transport: stdio
+        command: !!js process.env.XMIND_MCP_NODE ?? process.execPath
+        args:
+          - dist/index.js
+        cwd: !!js process.env.XMIND_MCP_HOME ?? dshHomePath('data', 'xmind-ultimate-mcp')
+        toolCallTimeoutMs: 120000
+        startupTimeoutMs: 30000
+        failOnStartupError: true

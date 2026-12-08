@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "XMind mind maps",
+    "description": "Registers eight XMind tools from the bundled MCP server: build a map from a structured topic tree or an indented outline, convert Markdown/CSV/YAML/JSON, read, analyse, translate and export .xmind files, and list maps in a folder. Files are written to the folder you name and opening them needs the XMind desktop app. Each tool schema joins every model request, and the server runs as a local node process."
+  }
+}
